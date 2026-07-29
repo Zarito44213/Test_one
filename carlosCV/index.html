@@ -1,469 +1,313 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="default">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carlos Ocampo | Backend Developer</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
-
-body{
-background:#F8FAFC;
-color:#333;
-}
-
-html{
-scroll-behavior:smooth;
-}
-
-header{
-
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:20px 8%;
-background:white;
-box-shadow:0 5px 15px rgba(0,0,0,.05);
-position:fixed;
-width:100%;
-z-index:999;
-
-}
-
-.logo{
-
-font-size:24px;
-font-weight:bold;
-color:#5C6BC0;
-
-}
-
-nav a{
-
-text-decoration:none;
-margin-left:30px;
-color:#555;
-font-weight:500;
-transition:.3s;
-
-}
-
-nav a:hover{
-
-color:#5C6BC0;
-
-}
-
-.hero{
-
-display:flex;
-justify-content:center;
-align-items:center;
-padding:160px 8% 80px;
-gap:60px;
-flex-wrap:wrap;
-
-}
-
-.hero img{
-
-width:260px;
-height:260px;
-border-radius:50%;
-object-fit:cover;
-border:10px solid #DCEEFF;
-box-shadow:0 15px 40px rgba(0,0,0,.08);
-
-}
-
-.hero-text{
-
-max-width:650px;
-
-}
-
-.hero-text h1{
-
-font-size:50px;
-margin-bottom:15px;
-color:#4A4A4A;
-
-}
-
-.hero-text h2{
-
-color:#6C63FF;
-margin-bottom:20px;
-
-}
-
-.hero-text p{
-
-line-height:1.8;
-color:#666;
-
-}
-
-.btn{
-
-display:inline-block;
-margin-top:30px;
-padding:15px 35px;
-background:#A7D8F0;
-border-radius:50px;
-text-decoration:none;
-color:#333;
-font-weight:600;
-transition:.3s;
-
-}
-
-.btn:hover{
-
-background:#88CAE9;
-transform:translateY(-3px);
-
-}
-
-section{
-
-padding:80px 10%;
-
-}
-
-.title{
-
-text-align:center;
-font-size:35px;
-margin-bottom:50px;
-color:#5C6BC0;
-
-}
-
-.cards{
-
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:30px;
-
-}
-
-.card{
-
-background:white;
-padding:30px;
-border-radius:20px;
-box-shadow:0 10px 30px rgba(0,0,0,.05);
-transition:.3s;
-
-}
-
-.card:hover{
-
-transform:translateY(-8px);
-
-}
-
-.card h3{
-
-margin-bottom:15px;
-color:#5C6BC0;
-
-}
-
-.skills{
-
-display:flex;
-flex-wrap:wrap;
-gap:15px;
-justify-content:center;
-
-}
-
-.skill{
-
-padding:12px 20px;
-background:#DFF7EC;
-border-radius:40px;
-font-weight:500;
-
-}
-
-.contact{
-
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:25px;
-
-}
-
-.contact div{
-
-background:white;
-padding:25px;
-border-radius:20px;
-box-shadow:0 10px 30px rgba(0,0,0,.05);
-
-}
-
-footer{
-
-text-align:center;
-padding:30px;
-background:white;
-margin-top:50px;
-color:#777;
-
-}
-
-@media(max-width:800px){
-
-.hero{
-
-text-align:center;
-
-}
-
-.hero img{
-
-width:200px;
-height:200px;
-
-}
-
-.hero-text h1{
-
-font-size:38px;
-
-}
-
-nav{
-
-display:none;
-
-}
-
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carlos Ocampo | Backend Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #333333;
+      --muted: #666666;
+      --primary: #5C6BC0;
+      --accent: #A7D8F0;
+      --accent-2: #6C63FF;
+      --btn-text: #333;
+      --shadow: 0 10px 30px rgba(0,0,0,.05);
+    }
+
+    /* Dark theme */
+    html[data-theme="dark"]{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --text: #e6eef8;
+      --muted: #c9d6ea;
+      --primary: #7c9cff;
+      --accent: #314e86;
+      --accent-2: #88a1ff;
+      --btn-text: #fff;
+      --shadow: 0 10px 30px rgba(0,0,0,.6);
+    }
+
+    /* Pastel theme */
+    html[data-theme="pastel"]{
+      --bg: #FFFDF6;
+      --card: #FFFBF0;
+      --text: #3a3a3a;
+      --muted: #6b6b6b;
+      --primary: #F6A6C1;
+      --accent: #BEE7E3;
+      --accent-2: #C9B6F3;
+      --btn-text: #222;
+      --shadow: 0 10px 30px rgba(225,200,230,.15);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+    body{background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.6}
+    html{scroll-behavior:smooth}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;padding:18px 6%;
+      background:var(--card);box-shadow:var(--shadow);position:fixed;top:0;left:0;right:0;z-index:1000;border-bottom-left-radius:8px;border-bottom-right-radius:8px;
+    }
+    .logo{font-weight:700;color:var(--primary);font-size:20px}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:500}
+    nav a:hover{color:var(--primary)}
+
+    .controls{display:flex;gap:10px;align-items:center}
+    .lang-btn, .theme-btn{
+      background:transparent;border:1px solid transparent;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--btn-text)
+    }
+    .lang-btn[aria-pressed="true"], .theme-btn[aria-pressed="true"]{outline:2px solid var(--accent-2);}
+
+    .hero{display:flex;gap:40px;align-items:center;padding:140px 6% 60px;flex-wrap:wrap}
+    .hero img{width:240px;height:240px;border-radius:50%;object-fit:cover;border:8px solid var(--accent);box-shadow:var(--shadow)}
+    .hero-text{max-width:700px}
+    .hero-text h1{font-size:40px;margin-bottom:10px;color:var(--text)}
+    .hero-text h2{color:var(--accent-2);margin-bottom:14px}
+    .hero-text p{color:var(--muted);margin-bottom:18px}
+
+    .btn{display:inline-block;padding:12px 26px;border-radius:999px;background:var(--accent);color:var(--btn-text);text-decoration:none;font-weight:700;transition:transform .15s}
+    .btn:hover{transform:translateY(-3px)}
+
+    section{padding:70px 6%}
+    .title{text-align:center;font-size:30px;margin-bottom:30px;color:var(--primary)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:var(--shadow)}
+    .card h3{color:var(--accent-2);margin-bottom:10px}
+    .card p{color:var(--muted)}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+    .skill{padding:8px 14px;border-radius:999px;background:var(--accent-2);color:#fff;font-weight:600}
+
+    .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    footer{text-align:center;padding:25px;background:var(--card);color:var(--muted);margin-top:24px}
+
+    @media(max-width:800px){
+      nav{display:none}
+      .hero{padding-top:120px;text-align:center}
+      header{padding:12px 5%}
+      .controls{gap:6px}
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-
-<div class="logo">Carlos Ocampo</div>
-
-<nav>
-
-<a href="#perfil">Perfil</a>
-<a href="#habilidades">Habilidades</a>
-<a href="#proyectos">Proyectos</a>
-<a href="#contacto">Contacto</a>
-
-</nav>
-
-</header>
-
-<section class="hero">
-
-<img src="https://i.imgur.com/6VBx3io.png" alt="Foto Perfil">
-
-<div class="hero-text">
-
-<h1>Carlos Ocampo</h1>
-
-<h2>Backend Developer</h2>
-
-<p>
-
-Soy un estudiante de Ingeniería en Sistemas apasionado por el desarrollo Backend.
-Me especializo en la creación de APIs REST, bases de datos y aplicaciones escalables utilizando tecnologías modernas. Disfruto resolver problemas, aprender continuamente y desarrollar soluciones eficientes.
-
-</p>
-
-<a href="#contacto" class="btn">Contactarme</a>
-
-</div>
-
-</section>
-
-<section id="perfil">
-
-<h2 class="title">Sobre mí</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>Perfil Profesional</h3>
-
-<p>
-
-Desarrollador Backend en formación con sólidos conocimientos en programación orientada a objetos, bases de datos y desarrollo de APIs. Busco oportunidades para crecer profesionalmente y aportar soluciones de calidad.
-
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Educación</h3>
-
-<p>
-
-Universidad Técnica de Cotopaxi
-
-<br><br>
-
-Ingeniería en Sistemas de Información
-
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Idiomas</h3>
-
-<p>
-
-🇪🇸 Español — Nativo
-
-<br><br>
-
-🇺🇸 Inglés — Básico / Intermedio
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="habilidades">
-
-<h2 class="title">Tecnologías</h2>
-
-<div class="skills">
-
-<div class="skill">Java</div>
-<div class="skill">Spring Boot</div>
-<div class="skill">Python</div>
-<div class="skill">Node.js</div>
-<div class="skill">Express</div>
-<div class="skill">PHP</div>
-<div class="skill">Laravel</div>
-<div class="skill">MySQL</div>
-<div class="skill">PostgreSQL</div>
-<div class="skill">MongoDB</div>
-<div class="skill">Git</div>
-<div class="skill">GitHub</div>
-<div class="skill">Docker</div>
-<div class="skill">Linux</div>
-<div class="skill">REST API</div>
-
-</div>
-
-</section>
-
-<section id="proyectos">
-
-<h2 class="title">Proyectos</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>Sistema de Inventario</h3>
-
-<p>
-
-Aplicación desarrollada con Java y MySQL para gestionar productos, ventas y usuarios.
-
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>API REST</h3>
-
-<p>
-
-API desarrollada con Node.js, Express y JWT para autenticación y administración de usuarios.
-
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>CRUD Laravel</h3>
-
-<p>
-
-Sistema web utilizando Laravel y MySQL siguiendo arquitectura MVC.
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="contacto">
-
-<h2 class="title">Contacto</h2>
-
-<div class="contact">
-
-<div>
-
-<h3>📱 Teléfono</h3>
-
-<p>0998061688</p>
-
-</div>
-
-<div>
-
-<h3>📧 Correo</h3>
-
-<p>carlos.ocampo3198@utc.edu.ec</p>
-
-</div>
-
-<div>
-
-<h3>💻 GitHub</h3>
-
-<p>github.com/carlosocampo</p>
-
-</div>
-
-</div>
-
-</section>
-
-<footer>
-
-© 2026 Carlos Ocampo | Backend Developer
-
-</footer>
-
+  <header role="banner">
+    <div class="logo">Carlos Ocampo</div>
+
+    <nav role="navigation" aria-label="Main navigation">
+      <a href="#perfil" data-i18n="nav.perfil">Perfil</a>
+      <a href="#habilidades" data-i18n="nav.habilidades">Habilidades</a>
+      <a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a>
+      <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+    </nav>
+
+    <div class="controls" role="toolbar" aria-label="Controls">
+      <!-- Language buttons -->
+      <div role="group" aria-label="Idiomas">
+        <button class="lang-btn" id="btn-es" aria-pressed="true" title="Español" onclick="setLanguage('es')">ES</button>
+        <button class="lang-btn" id="btn-pt" aria-pressed="false" title="Português" onclick="setLanguage('pt')">PT</button>
+        <button class="lang-btn" id="btn-en" aria-pressed="false" title="English" onclick="setLanguage('en')">EN</button>
+      </div>
+
+      <!-- Theme buttons -->
+      <div role="group" aria-label="Temas">
+        <button class="theme-btn" id="theme-default" aria-pressed="true" onclick="setTheme('default')">Predet.</button>
+        <button class="theme-btn" id="theme-dark" aria-pressed="false" onclick="setTheme('dark')">Oscuro</button>
+        <button class="theme-btn" id="theme-pastel" aria-pressed="false" onclick="setTheme('pastel')">Pastel</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <img src="https://i.imgur.com/6VBx3io.png" alt="Foto de perfil de Carlos Ocampo">
+      <div class="hero-text">
+        <h1 data-i18n="hero.nombre">Carlos Ocampo</h1>
+        <h2 data-i18n="hero.rol">Backend Developer</h2>
+        <p data-i18n="hero.descripcion">
+          Soy estudiante de Ingeniería en Sistemas, enfocado en desarrollo Backend, APIs REST y bases de datos. Me interesa crear aplicaciones escalables y escribir código limpio.
+        </p>
+        <a class="btn" href="#contacto" data-i18n="hero.contactar">Contactarme</a>
+      </div>
+    </section>
+
+    <section id="perfil">
+      <h2 class="title" data-i18n="perfil.titulo">Sobre mí</h2>
+      <div class="cards">
+        <div class="card">
+          <h3 data-i18n="perfil.perfil.titulo">Perfil Profesional</h3>
+          <p data-i18n="perfil.perfil.texto">Desarrollador Backend en formación con conocimientos en programación orientada a objetos, diseño de APIs y bases de datos. Busco oportunidades para aprender y contribuir en proyectos reales.</p>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="perfil.educacion.titulo">Educación</h3>
+          <p data-i18n="perfil.educacion.texto">Universidad Técnica de Cotopaxi — Ingeniería en Sistemas de Información</p>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="perfil.idiomas.titulo">Idiomas</h3>
+          <p data-i18n="perfil.idiomas.texto">Español — Nativo<br>Inglés — Básico/Intermedio</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <h2 class="title" data-i18n="habilidades.titulo">Tecnologías</h2>
+      <div class="skills">
+        <div class="skill">Java</div>
+        <div class="skill">Spring Boot</div>
+        <div class="skill">Python</div>
+        <div class="skill">Node.js</div>
+        <div class="skill">Express</div>
+        <div class="skill">PHP</div>
+        <div class="skill">Laravel</div>
+        <div class="skill">MySQL</div>
+        <div class="skill">Postgres</div>
+        <div class="skill">MongoDB</div>
+        <div class="skill">Git</div>
+        <div class="skill">Docker</div>
+        <div class="skill">Linux</div>
+        <div class="skill">REST API</div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <h2 class="title" data-i18n="proyectos.titulo">Proyectos</h2>
+      <div class="cards">
+        <div class="card">
+          <h3 data-i18n="proyecto1.titulo">Sistema de Inventario</h3>
+          <p data-i18n="proyecto1.texto">Aplicación con Java y MySQL para gestionar productos, ventas y usuarios.</p>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="proyecto2.titulo">API REST</h3>
+          <p data-i18n="proyecto2.texto">API con Node.js, Express y JWT para autenticación y gestión de usuarios.</p>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="proyecto3.titulo">CRUD Laravel</h3>
+          <p data-i18n="proyecto3.texto">Sistema web con Laravel y MySQL siguiendo arquitectura MVC.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2 class="title" data-i18n="contacto.titulo">Contacto</h2>
+      <div class="contact">
+        <div>
+          <h3 data-i18n="contacto.telefono.titulo">📱 Teléfono</h3>
+          <p id="phone" data-i18n="contacto.telefono.valor">0998061688</p>
+        </div>
+        <div>
+          <h3 data-i18n="contacto.email.titulo">📧 Correo</h3>
+          <p id="email" data-i18n="contacto.email.valor">carlos.ocampo3198@utc.edu.ec</p>
+        </div>
+        <div>
+          <h3 data-i18n="contacto.github.titulo">💻 GitHub</h3>
+          <p><a id="github-link" href="https://github.com/carlosocampo" target="_blank" rel="noopener" data-i18n="contacto.github.valor">github.com/carlosocampo</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small data-i18n="footer">© 2026 Carlos Ocampo | Backend Developer</small>
+  </footer>
+
+  <script>
+    // Traducciones
+    const translations = {
+      es: {
+        "nav.perfil":"Perfil","nav.habilidades":"Habilidades","nav.proyectos":"Proyectos","nav.contacto":"Contacto",
+        "hero.nombre":"Carlos Ocampo","hero.rol":"Desarrollador Backend","hero.descripcion":"Soy estudiante de Ingeniería en Sistemas, enfocado en desarrollo Backend, APIs REST y bases de datos. Me interesa crear aplicaciones escalables y escribir código limpio.","hero.contactar":"Contactarme",
+        "perfil.titulo":"Sobre mí","perfil.perfil.titulo":"Perfil Profesional","perfil.perfil.texto":"Desarrollador Backend en formación con conocimientos en programación orientada a objetos, diseño de APIs y bases de datos. Busco oportunidades para aprender y contribuir en proyectos reales.","perfil.educacion.titulo":"Educación","perfil.educacion.texto":"Universidad Técnica de Cotopaxi — Ingeniería en Sistemas de Información","perfil.idiomas.titulo":"Idiomas","perfil.idiomas.texto":"Español — Nativo\nInglés — Básico/Intermedio",
+        "habilidades.titulo":"Tecnologías",
+        "proyectos.titulo":"Proyectos",
+        "proyecto1.titulo":"Sistema de Inventario","proyecto1.texto":"Aplicación con Java y MySQL para gestionar productos, ventas y usuarios.",
+        "proyecto2.titulo":"API REST","proyecto2.texto":"API con Node.js, Express y JWT para autenticación y gestión de usuarios.",
+        "proyecto3.titulo":"CRUD Laravel","proyecto3.texto":"Sistema web con Laravel y MySQL siguiendo arquitectura MVC.",
+        "contacto.titulo":"Contacto","contacto.telefono.titulo":"📱 Teléfono","contacto.telefono.valor":"0998061688","contacto.email.titulo":"📧 Correo","contacto.email.valor":"carlos.ocampo3198@utc.edu.ec","contacto.github.titulo":"💻 GitHub","contacto.github.valor":"github.com/carlosocampo",
+        "footer":"© 2026 Carlos Ocampo | Backend Developer"
+      },
+      en: {
+        "nav.perfil":"Profile","nav.habilidades":"Skills","nav.proyectos":"Projects","nav.contacto":"Contact",
+        "hero.nombre":"Carlos Ocampo","hero.rol":"Backend Developer","hero.descripcion":"I am a Systems Engineering student focused on Backend development, REST APIs and databases. I like building scalable applications and writing clean code.","hero.contactar":"Contact me",
+        "perfil.titulo":"About me","perfil.perfil.titulo":"Professional Profile","perfil.perfil.texto":"Backend developer in training with knowledge in object-oriented programming, API design and databases. Looking for opportunities to learn and contribute to real projects.","perfil.educacion.titulo":"Education","perfil.educacion.texto":"Universidad Técnica de Cotopaxi — Systems Engineering","perfil.idiomas.titulo":"Languages","perfil.idiomas.texto":"Spanish — Native\nEnglish — Basic/Intermediate",
+        "habilidades.titulo":"Technologies",
+        "proyectos.titulo":"Projects",
+        "proyecto1.titulo":"Inventory System","proyecto1.texto":"Application using Java and MySQL to manage products, sales and users.",
+        "proyecto2.titulo":"REST API","proyecto2.texto":"API built with Node.js, Express and JWT for authentication and user management.",
+        "proyecto3.titulo":"Laravel CRUD","proyecto3.texto":"Web system using Laravel and MySQL following MVC architecture.",
+        "contacto.titulo":"Contact","contacto.telefono.titulo":"📱 Phone","contacto.telefono.valor":"0998061688","contacto.email.titulo":"📧 Email","contacto.email.valor":"carlos.ocampo3198@utc.edu.ec","contacto.github.titulo":"💻 GitHub","contacto.github.valor":"github.com/carlosocampo",
+        "footer":"© 2026 Carlos Ocampo | Backend Developer"
+      },
+      pt: {
+        "nav.perfil":"Perfil","nav.habilidades":"Habilidades","nav.proyectos":"Projetos","nav.contacto":"Contato",
+        "hero.nombre":"Carlos Ocampo","hero.rol":"Desenvolvedor Backend","hero.descripcion":"Sou estudante de Engenharia de Sistemas focado em desenvolvimento Backend, APIs REST e bancos de dados. Gosto de criar aplicações escaláveis e código limpo.","hero.contactar":"Contatar",
+        "perfil.titulo":"Sobre mim","perfil.perfil.titulo":"Perfil Profissional","perfil.perfil.texto":"Desenvolvedor Backend em formação com conhecimentos em programação orientada a objetos, design de APIs e bancos de dados. Busco oportunidades para aprender e contribuir em projetos reais.","perfil.educacion.titulo":"Educação","perfil.educacion.texto":"Universidad Técnica de Cotopaxi — Ingeniería en Sistemas de Información","perfil.idiomas.titulo":"Idiomas","perfil.idiomas.texto":"Espanhol — Nativo\nInglês — Básico/Intermediário",
+        "habilidades.titulo":"Tecnologias",
+        "proyectos.titulo":"Projetos",
+        "proyecto1.titulo":"Sistema de Inventário","proyecto1.texto":"Aplicação com Java e MySQL para gerir produtos, vendas e usuários.",
+        "proyecto2.titulo":"API REST","proyecto2.texto":"API com Node.js, Express e JWT para autenticação e gestão de usuários.",
+        "proyecto3.titulo":"CRUD Laravel","proyecto3.texto":"Sistema web com Laravel e MySQL seguindo arquitetura MVC.",
+        "contacto.titulo":"Contato","contacto.telefono.titulo":"📱 Telefone","contacto.telefono.valor":"0998061688","contacto.email.titulo":"📧 Email","contacto.email.valor":"carlos.ocampo3198@utc.edu.ec","contacto.github.titulo":"💻 GitHub","contacto.github.valor":"github.com/carlosocampo",
+        "footer":"© 2026 Carlos Ocampo | Desenvolvedor Backend"
+      }
+    };
+
+    // Aplica traducciones usando data-i18n
+
+    function translatePage(lang){
+      const els = document.querySelectorAll('[data-i18n]');
+      els.forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        const text = translations[lang] && translations[lang][key];
+        if(text !== undefined){
+          // Preserve links inside elements (for github link)
+          if(el.tagName.toLowerCase() === 'a'){ el.textContent = text; }
+          else { el.innerText = text; }
+        }
+      });
+      document.documentElement.lang = (lang === 'en' ? 'en' : (lang === 'pt' ? 'pt' : 'es'));
+      // Update pressed states for lang buttons
+      ['es','pt','en'].forEach(l=>{
+        const btn = document.getElementById('btn-'+l);
+        if(btn) btn.setAttribute('aria-pressed', l===lang ? 'true' : 'false');
+      });
+      localStorage.setItem('preferredLang', lang);
+    }
+
+    // Temas
+    function setTheme(name){
+      document.documentElement.setAttribute('data-theme', name);
+      ['default','dark','pastel'].forEach(t=>{
+        const btn = document.getElementById('theme-'+t);
+        if(btn) btn.setAttribute('aria-pressed', t===name ? 'true' : 'false');
+      });
+      localStorage.setItem('preferredTheme', name);
+    }
+
+    function setLanguage(lang){ translatePage(lang); }
+
+    // Inicializar con preferencias guardadas o navegador
+    (function init(){
+      const savedLang = localStorage.getItem('preferredLang') || (navigator.language && navigator.language.startsWith('pt') ? 'pt' : (navigator.language && navigator.language.startsWith('en') ? 'en' : 'es'));
+      const savedTheme = localStorage.getItem('preferredTheme') || 'default';
+      translatePage(savedLang);
+      setTheme(savedTheme);
+      // Make sure theme button initial pressed state correct
+      ['default','dark','pastel'].forEach(t=>{
+        const btn = document.getElementById('theme-'+t);
+        if(btn) btn.setAttribute('aria-pressed', t===savedTheme ? 'true' : 'false');
+      });
+    })();
+  </script>
 </body>
 </html>
